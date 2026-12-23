@@ -161,7 +161,7 @@ document.querySelectorAll('.scr img.l').forEach(i=>i.src=document.querySelector(
 const show_=s=>{['auth','years','app'].forEach(i=>$(i).hidden=i!==s);scrollTo(0,0)};
 function years(){$('yl').replaceChildren(...['2026','2027'].map(y=>{const b=el('button','yc'),n=units.filter(u=>u.jual!=='Laku'&&(u.periode||'').slice(0,4)<=y).length;b.type='button';const s=el('span','',n+' unit');s.append(el('br'),document.createTextNode('Tap buat buka →'));b.append(el('b','',y),s);b.onclick=()=>{sfx('ok');yr=y;mo=y==='2026'?'12':'01';allU=true;grp='all';brand='';filter='all';render();show_('app')};return b}))}
 const today=()=>new Date().toLocaleDateString('en-CA');
-function remind(){if(!me||!$('rm').hidden||new Date().getHours()<9||store('rg_rm')===today()+me)return;$('rmt').textContent='🔔 Hai '+me+', sudahkah kamu update checklist Roomah Gema?';$('rm').hidden=false;sfx('ok')}
+function remind(){if(!me||!$('rm').hidden||new Date().getDay()===0||new Date().getHours()<9||store('rg_rm')===today()+me)return;$('rmt').textContent='🔔 Pagi '+me+'! jangan lupa update data dan selamat bekerja';$('rm').hidden=false;sfx('ok')}
 $('rmok').onclick=()=>{store('rg_rm',today()+me);$('rm').hidden=true};
 setInterval(remind,60000);
 function enter(n){me=n;$('hi').textContent='Halo '+n+', pilih tahun';years();show_('years');remind()}
@@ -181,7 +181,7 @@ async function regToken(){const sw=await navigator.serviceWorker.register('fireb
  await fs.doc('rg_tokens/'+t).set({email,name:me,t:Date.now()});store('rg_tok',t)}
 $('ntf').onclick=async()=>{const say=m=>$('nmsg').textContent=m;
  if(!msgOk())return say('iPhone: tap Share → Tambah ke Layar Utama, buka dari ikonnya, baru nyalakan notifikasi.');
- try{if(await Notification.requestPermission()!=='granted')return say('Notifikasi diblokir. Izinkan lewat pengaturan HP.');await regToken();say('Notifikasi aktif. Jam 9 pagi HP lu bakal bunyi.');$('ntf').textContent='🔔 Notifikasi aktif'}catch(e){say('Gagal nyalain notifikasi. Coba lagi.')}};
+ try{if(await Notification.requestPermission()!=='granted')return say('Notifikasi diblokir. Izinkan lewat pengaturan HP.');await regToken();say('Notifikasi aktif. Senin sampai Sabtu jam 9 pagi HP lu bakal bunyi.');$('ntf').textContent='🔔 Notifikasi aktif'}catch(e){say('Gagal nyalain notifikasi. Coba lagi.')}};
 fa.onAuthStateChanged(async u=>{
  if(unTeam){unTeam();unTeam=null}
  if(!u){me='';$('team').hidden=true;$('rm').hidden=true;show_('auth');return}

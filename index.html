@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Roomah Gema">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Roomah Gema Showroom Checklist</title>
+
+<style>
+:root{--bg:#000;--sf:#111214;--sf2:#1a1c20;--ln:#2a2d33;--tx:#f4f5f7;--mu:#8b909a;--ac:#2f6bff;--ok:#2fbf71;--wr:#f0a020;--er:#ff5a5f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:10px;min-width:0}
+input,select,textarea{width:100%;font-size:16px}button{cursor:pointer}.pri{background:var(--ac);border-color:var(--ac);font-weight:700}
+a{color:#7fa4ff}
+</style></head><body><style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&display=swap');
+:root{--bg:#05070d;--sf:#0f1420;--sf2:#171e2e;--ln:#27324a;--ac:#2f6bff;--yl:#ffd21f}
+body{background:radial-gradient(90% 40% at 50% 0,#14306f 0,transparent 70%),var(--bg);background-attachment:fixed}
+button{transition:transform .12s,filter .12s,border-color .2s}button:active{transform:scale(.96);filter:brightness(1.25)}
+.pri{background:linear-gradient(135deg,#ffe35a,#ffb800);border-color:#ffd21f;color:#111}
+#bln .on,.tabs .on,#allu.on{background:linear-gradient(135deg,#2f6bff,#00b4ff);border-color:#5cc8ff}
+.c,.road,.st button,#brg button{background:linear-gradient(160deg,#141b2c,#0b0f19)}
+.st b,h1,h2.md,.c .h b{font-family:'Barlow Condensed',system-ui,sans-serif;letter-spacing:.02em}.st b{font-size:26px}.c .h b{font-size:18px}
+.c,#brg button,.yc{animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.scr{max-width:460px;margin:0 auto;padding:16px;min-height:100vh}.scr[hidden],#app[hidden]{display:none}
+.hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--ln);background:#000;box-shadow:0 20px 60px #2f6bff33}
+.hero .l{display:block;width:74%;margin:0 auto;padding:14px 0 8px}.hero .g{display:block;width:100%;height:220px;object-fit:cover;object-position:50% 55%}
+.stripe{height:5px;margin:14px 0;border-radius:5px;background:linear-gradient(90deg,#2f6bff 0 45%,#fff 45% 55%,#ffd21f 55%)}
+.scr h2{font:italic 800 30px/1.05 'Barlow Condensed',system-ui,sans-serif;text-transform:uppercase;margin:6px 0 12px;text-align:center}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.sw .on{background:var(--ac);border-color:var(--ac);font-weight:700}
+#auth .pri{width:100%;padding:14px;font:800 20px 'Barlow Condensed',system-ui,sans-serif;text-transform:uppercase}
+#aerr{color:#ff7a7e;font-size:13px;min-height:20px;text-align:center}.note{color:var(--mu);font-size:12px;text-align:center}
+.yc{display:flex;width:100%;justify-content:space-between;align-items:center;padding:22px;border-radius:20px;margin-bottom:12px;background:linear-gradient(120deg,#1b47c9,#0a1330 75%);border-color:#3a6dff;text-align:left}
+.yc b{font:italic 800 56px/1 'Barlow Condensed',system-ui,sans-serif}.yc span{text-align:right;font-size:13px;color:#cfe0ff}
+#app header .ph{height:130px}#tf{display:grid;gap:8px;margin-bottom:10px}.tm{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--ln);padding:8px 0;font-size:13px}.bar{display:flex;gap:8px;margin-bottom:10px}.bar button{background:var(--sf);font-size:13px;padding:8px 12px}.bar #gy{margin-right:auto}
+</style>
+<style>#rm{position:fixed;left:12px;right:12px;top:12px;max-width:440px;margin:auto;z-index:20;background:#171e2e;border:1px solid #ffd21f;border-radius:18px;padding:14px;box-shadow:0 12px 40px #000c}#rm[hidden]{display:none}#rm p{margin:0 0 10px;font-weight:700}#rm button{width:100%}</style>
+<div id="rm" role="status" hidden><p id="rmt"></p><button type="button" class="pri" id="rmok">Oke, gua cek</button></div>
+<div class="scr" id="auth">
+<div class="hero"><img class="l" alt="Roomah Gema"><img class="g" alt="Porsche 911 GT3 RS biru"></div><div class="stripe"></div>
+<h2>Masuk garasi</h2>
+<button type="button" class="pri" id="glog">Masuk pakai Google</button><div id="aerr"></div><p class="note">Cuma email yang didaftarkan owner yang bisa masuk.</p></div>
+<div class="scr" id="years" hidden><div class="hero"><img class="l" alt="Roomah Gema"></div><div class="stripe"></div><h2 id="hi"></h2><div id="yl"></div><div class="bar"><button type="button" id="ntf">🔔 Nyalakan notifikasi</button><button type="button" id="out">Keluar</button></div><p class="note" id="nmsg"></p>
+<div id="team" hidden><h2>Tim</h2><form id="tf"><input id="tem" type="email" placeholder="Email Gmail karyawan" aria-label="Email" required><input id="tnm" placeholder="Nama" aria-label="Nama" required><button class="pri">+ Tambahkan</button></form><div id="tl"></div></div></div>
+<div id="app" hidden><div class="w">
+<div class="bar"><button type="button" id="gy">‹ Ganti tahun</button><button type="button" id="snd"></button></div>
+<style>header{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--ln);margin-bottom:12px;background:#000}header .lg{display:block;width:min(300px,72%);margin:0 auto;padding:10px 0}header .ph{display:block;width:100%;height:230px;object-fit:cover;object-position:50% 55%}@media(min-width:700px){header .ph{height:340px}}
+.road{margin-bottom:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px}.road p{margin:0 0 4px;display:flex;justify-content:space-between;font-size:13px}.trk{position:relative;height:34px;margin-right:4px}.trk:before{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:3px;background:var(--ln)}#fill{position:absolute;left:0;bottom:4px;height:3px;width:0;background:var(--ac);border-radius:3px;transition:width 1.2s ease}#car{position:absolute;bottom:3px;left:0;width:52px;transition:left 1.2s ease}@media(prefers-reduced-motion:reduce){#car,#fill{transition:none}}</style>
+<header><img class="lg" alt="Roomah Gema" src="logo.jpg"><img class="ph" alt="Porsche 911 GT3 RS biru" src="gt3.jpg"></header>
+<style>.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{flex:none;white-space:nowrap;background:var(--sf)}.tabs .on{background:var(--ac);border-color:var(--ac)}</style>
+<style>.per{margin-bottom:12px}#bln{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}@media(min-width:700px){#bln{grid-template-columns:repeat(12,1fr)}}#bln button{padding:6px 2px;background:var(--sf);line-height:1.2}#bln span{display:block;font-size:12px}#bln b{font-size:11px;color:var(--mu)}#bln .on{background:var(--ac);border-color:var(--ac)}#bln .on b{color:#fff}</style>
+<style>#allu{width:100%;margin-bottom:8px;background:var(--sf);font-weight:700}#allu.on{background:var(--ac);border-color:var(--ac)}.c.r{border-left:6px solid #2f6bff}.c.u{border-left:6px solid #a855f7}.c.sold{border-left:6px solid #555;opacity:.6}.kd{font-size:10px;font-weight:700;letter-spacing:.08em;margin-top:6px}.r .kd{color:#7fa4ff}.u .kd{color:#c084fc}</style>
+<div class="per"><button type="button" id="allu"></button><select id="fthn" aria-label="Pilih tahun"></select><div id="bln"></div></div>
+<style>.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:4px;margin-bottom:12px}.mode button{border:0;background:none;font-weight:700}.mode .on{background:var(--ac)}#app:not(.ads) :is(.road,#stats,.dots,.tg,.c .h .t,#fpic){display:none}.adbtn{width:100%;margin-top:14px;font-weight:700}#adf[hidden]{display:none}</style>
+<style>#app .road,#app #allu{display:none}#app .tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}#app .tabs button{white-space:normal}</style>
+<div class="tabs" id="tabs"></div>
+<style>#brbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--sf);margin-bottom:12px;font-weight:700}#brg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:-4px 0 12px}@media(min-width:700px){#brg{grid-template-columns:repeat(6,1fr)}}#brg[hidden],#brbtn[hidden]{display:none}h2.md{font-size:14px;margin:16px 0 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}#brg button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;background:var(--sf);font-size:12px;line-height:1.2}#brg .on{border-color:var(--ac);border-width:2px}#brg small{color:var(--mu)}.lg2{width:64px;height:46px;object-fit:contain;background:#fff;border-radius:8px;padding:5px}.mini{width:30px;height:24px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;flex:none;text-align:center;color:#000}.nm{display:flex;gap:8px;align-items:flex-start}</style>
+<div class="road"><p><span>Garis finish iklan</span><b id="pct"></b></p><div class="trk"><div id="fill"></div>
+<svg id="car" viewBox="0 0 52 22" aria-hidden="true"><path d="M2 16V11l9-2 7-6h15l8 6 9 2v5z" fill="#2f6bff"/><path d="M19 5h6v4h-10zM28 5h4l5 4h-9z" fill="#0b1020"/><circle cx="13" cy="17" r="4.5" fill="#f4f5f7"/><circle cx="40" cy="17" r="4.5" fill="#f4f5f7"/></svg></div></div>
+<style>.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}@media(min-width:700px){.st{grid-template-columns:repeat(6,1fr)}}.st button{text-align:left;background:var(--sf)}.st button{padding:8px 10px}.st b{display:block;font-size:20px;line-height:1.2}.st span{color:var(--mu);font-size:11px}.st .on{border-color:var(--ac)}</style>
+<div class="st" id="stats"></div>
+<style>.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.fl>*{grid-column:1/-1}.c .h .t{white-space:nowrap;align-self:flex-start}</style>
+<div class="fl"><input id="q" placeholder="Cari mobil / nopol / warna" aria-label="Cari"><select id="fpic" aria-label="Filter PIC"></select><button class="pri" id="add" hidden>+ Tambah unit</button></div>
+<style>#msg{color:var(--mu);padding:20px 0;text-align:center}.c{display:block;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:8px}.c .h{display:flex;justify-content:space-between;gap:8px}.c .h b{font-size:15px}.tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.dots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}.d{font-size:11px;color:var(--mu);border-top:3px solid var(--ln);padding-top:4px}.d.ok{border-color:var(--ok);color:var(--tx)}.d.wr{border-color:var(--wr);color:var(--tx)}.t{font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--mu)}.t.ok{color:var(--ok);border-color:var(--ok)}.t.wr{color:var(--wr);border-color:var(--wr)}.t.er{color:var(--er);border-color:var(--er)}.m{color:var(--mu);font-size:12px;margin-top:6px}</style>
+<button type="button" id="brbtn" hidden></button><div id="brg" hidden></div>
+<div id="msg">Memuat data…</div><div id="list"></div>
+<style>dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:16px;width:min(640px,96vw);max-height:92vh;padding:16px}dialog::backdrop{background:#000c}dialog label{display:block;font-size:12px;color:var(--mu);margin:10px 0 0}dialog label>*{margin-top:4px;color:var(--tx)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lk{font-size:12px;margin-top:4px;display:flex;flex-wrap:wrap;gap:10px}.bt{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:-16px;background:var(--sf);padding:10px 0}.bt button{flex:1}.del{color:var(--er)}#err{color:var(--er);font-size:12px}</style>
+<dialog id="dl"><form id="fm"></form></dialog>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script src="shim.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const G={ready:'Ready stock',ungu:'Dokumen belum lengkap'};
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const MD=[['Alphard',/alphard/i],['Vellfire',/vellf+ire/i],['Innova',/innova/i],['Land Cruiser',/land cruiser/i],['Harrier',/harrier/i],['Yaris',/yaris/i],['Civic',/civic/i],['CR-V',/\bcrv\b/i],['Odyssey',/odyssey/i],['Palisade',/palisade/i],['Santa Fe',/santa ?fe/i],['C-Class',/\bc ?200/i],['E-Class',/\be ?350/i],['S-Class',/\bs ?500/i],['GLC',/\bglc/i],['GLE',/\bgle/i],['M3',/\bm3\b/i],['M4',/\bm4\b/i],['X6',/\bx6\b/i],['Defender',/defender/i],['RX',/\brx ?\d/i],['Seal',/\bseal\b/i],['Cloud EV',/cloud/i],['Tiggo',/tiggo/i],['Pajero Sport',/pajero/i],['Hyptec HT',/hyptec/i]];
+const modelOf=u=>(MD.find(([,r])=>r.test(u.nama||''))||[String(u.nama||'').split(' ')[0]||'Lainnya'])[0];
+const AD=['olx','stOlx','m123','stM123','stFoto','fotoLink','stYt','ytLink','picSales','picFoto','picYt','deadline','kendala'];
+const onAd=u=>u.stOlx==='Sudah Naik'||u.stM123==='Sudah Naik';
+let ads=false,allU=false,yr='2026',mo='12',brand='',brOpen=false;
+const CDN='https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/';
+const LOGOS={'Toyota':CDN+'toyota.png','Mercedes-Benz':CDN+'mercedes-benz.png','BMW':CDN+'bmw.png','Honda':CDN+'honda.png','Hyundai':CDN+'hyundai.png','Lexus':CDN+'lexus.png','Land Rover':CDN+'land-rover.png','Mitsubishi':CDN+'mitsubishi.png','BYD':CDN+'byd.png','Wuling':CDN+'wuling.png','Chery':CDN+'chery.png','AION':CDN+'aion.png'};
+const BR=[['Toyota',/toyota|alphard|vellf+ire|voxy|innova|land cruiser|harrier|yaris|fortuner|camry/i],['Mercedes-Benz',/merc/i],['BMW',/bmw|\bm[2345]\b/i],['Honda',/honda|civic|\bcrv\b|\bhrv\b|odyssey|elysion/i],['Hyundai',/hyundai|palisade|santa ?fe|creta/i],['Lexus',/lexus/i],['Land Rover',/land rover|range rover/i],['Mitsubishi',/mitsubishi|pajero/i],['BYD',/\bbyd\b/i],['Wuling',/wuling/i],['Chery',/chery/i],['AION',/aion/i]];
+const brandOf=u=>(BR.find(([,r])=>r.test(u.nama||''))||['Lainnya'])[0];
+const logo=(n,c)=>{if(!LOGOS[n])return el('span',c+' no','?');const i=el('img',c);i.src=LOGOS[n];i.alt=n;return i};
+const F=[['nama','Jenis / tipe mobil'],['tahun','Tahun'],['periode','Periode kerja (tahun-bulan, mis. 2026-12)'],['grp','Kelompok',['ready','ungu']],['jual','Udah laku?',['','Laku']],['nopol','Nopol'],['warna','Warna'],['km','Odometer'],['pajak','Pajak (bulan-tahun, mis. 04-27)'],['cash','Harga cash (juta)'],['kredit','Harga kredit (juta)'],['bpkb','Status BPKB'],['posisi','Keterangan / posisi'],['tglMasuk','Tanggal masuk','d'],['olx','Link OLX (satu per baris)','a'],['stOlx','Status OLX',['','Proses','Sudah Naik']],['m123','Link Mobil123 (satu per baris)','a'],['stM123','Status Mobil123',['','Proses','Sudah Naik']],['stFoto','Status foto',['','Proses','Sudah Upload']],['fotoLink','Link folder foto'],['stYt','Status YouTube',['','Proses','Sudah Upload']],['ytLink','Link YouTube'],['picSales','PIC Sales'],['picFoto','PIC Foto'],['picYt','PIC YouTube'],['deadline','Deadline','d'],['kendala','Pending / kendala','t'],['cek','Catatan cek data','t']];
+let units=[],db=null,filter='all',grp='all',cur=null,dups={};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const arr=v=>Array.isArray(v)?v:[];
+const done=u=>u.stOlx==='Sudah Naik'&&u.stM123==='Sudah Naik'&&arr(u.olx).length&&arr(u.m123).length&&u.stFoto==='Sudah Upload'&&!u.kendala;
+const late=u=>u.deadline&&!done(u)&&u.deadline<new Date().toLocaleDateString('en-CA');
+const paj=u=>{const m=/^(\d{1,2})-(\d{2})$/.exec(u.pajak||'');return m?new Date(2000+ +m[2],m[1]-1,1):null};
+const expired=u=>{const d=paj(u),n=new Date();return d&&d<new Date(n.getFullYear(),n.getMonth(),1)};
+function warns(u){const w=[];if(u.cek)w.push(u.cek);if(arr(u.olx).some(l=>!l.includes('olx.co.id')))w.push('Link OLX bukan dari OLX');if(arr(u.m123).some(l=>!l.includes('mobil123.com')))w.push('Ada link non-Mobil123 di kolom Mobil123');if([...arr(u.olx),...arr(u.m123)].some(l=>dups[l]>1))w.push('Link sama dipakai di unit lain');return w}
+const TESTS={all:()=>true,olx:u=>u.stOlx==='Sudah Naik'&&arr(u.olx).length,m123:u=>u.stM123==='Sudah Naik',noolx:u=>!TESTS.olx(u),done:u=>done(u),cek:u=>warns(u).length||u.kendala||late(u)||expired(u)};
+const LB={all:'Total unit',olx:'OLX aktif',noolx:'Belum di OLX',m123:'Mobil123 aktif',done:'Selesai',cek:'Perlu dicek'};
+function render(){
+ dups={};units.forEach(u=>new Set([...arr(u.olx),...arr(u.m123)]).forEach(l=>dups[l]=(dups[l]||0)+1));
+ const unsold=units.filter(u=>u.jual!=='Laku'&&(u.periode||'').slice(0,4)<=yr),per=allU?unsold:units.filter(u=>u.periode===yr+'-'+mo),base=per.filter(u=>grp==='all'||(grp==='iklan'?onAd(u):u.grp===grp));
+ $('tabs').replaceChildren(...[['ready',G.ready],['ungu',G.ungu],['iklan','📢 Sedang iklan'],['all','All Units']].map(([k,l])=>{const n=k==='all'?unsold.length:k==='iklan'?unsold.filter(onAd).length:per.filter(u=>u.grp===k).length,b=el('button',(k==='all'?allU&&grp==='all':grp===k)?'on':'',l+' '+n);b.onclick=()=>{grp=k;brand='';if(k==='all'||k==='iklan')allU=true;render()};return b}));
+ const yrs=[...new Set(['2025','2026','2027','2028',...units.map(u=>(u.periode||'').slice(0,4)).filter(Boolean)])].sort();
+ $('allu').textContent='All Units · '+units.filter(u=>u.jual!=='Laku').length+' masih ready/belum laku';$('allu').className=allU?'on':'';
+ $('fthn').replaceChildren(...yrs.map(y=>new Option('Tahun '+y,y)));$('fthn').value=yr;
+ $('bln').replaceChildren(...BLN.map((l,i)=>{const m=String(i+1).padStart(2,'0'),b=el('button',!allU&&mo===m?'on':'');b.append(el('span','',l),el('b','',units.filter(u=>u.periode===yr+'-'+m).length));b.onclick=()=>{mo=m;allU=false;render()};return b}));
+ $('stats').replaceChildren(...Object.keys(LB).map(k=>{const b=el('button',filter===k?'on':'');b.append(el('b','',base.filter(TESTS[k]).length),el('span','',LB[k]));b.onclick=()=>{filter=k;render()};return b}));
+ const cnt={};base.forEach(u=>{const b=brandOf(u);cnt[b]=(cnt[b]||0)+1});if(brand&&brand!=='*'&&!cnt[brand])brand='';
+ const tile=(n,c,label)=>{const t=el('button');t.type='button';if(LOGOS[n])t.append(logo(n,'lg2'));t.append(el('span','',label||n),el('small','',c+' unit'));t.onclick=()=>{brand=n;render();if(n)$('brbtn').scrollIntoView()};return t};
+ $('brg').replaceChildren(...Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([n,c])=>tile(n,c)),tile('*',base.length,'Semua mobil'));
+ const sel=$('fpic').value,pics=[...new Set(units.flatMap(u=>[u.picSales,u.picFoto,u.picYt]).filter(Boolean))].sort();
+ $('fpic').replaceChildren(new Option('Semua PIC',''),...pics.map(p=>new Option(p,p)));$('fpic').value=pics.includes(sel)?sel:'';
+ const q=$('q').value.toLowerCase(),p=$('fpic').value;
+ const show=base.filter(u=>TESTS[filter](u)&&(!brand||brand==='*'||brandOf(u)===brand)&&(!p||[u.picSales,u.picFoto,u.picYt].includes(p))&&(u.nama+' '+modelOf(u)+' '+brandOf(u)+' '+u.tahun+' '+(u.nopol||'')+' '+(u.warna||'')).toLowerCase().includes(q)).sort((a,b)=>a.nama.localeCompare(b.nama)||a.tahun-b.tahun);
+ const home=!brand&&!q&&!p&&filter==='all';$('brg').hidden=!home;$('brbtn').hidden=home||!brand;
+ $('brbtn').replaceChildren(el('span','','‹ Semua merek'),...(LOGOS[brand]?[logo(brand,'mini')]:[]),el('span','',brand==='*'?'Semua mobil':brand+' · '+(cnt[brand]||0)+' unit'));
+ const card=u=>{const c=el('button','c '+(u.jual==='Laku'?'sold':u.grp==='ungu'?'u':'r')),h=el('div','h'),g=el('div','tg');
+  const nm=el('div','nm');nm.append(logo(brandOf(u),'mini'),el('b','',u.nama+' · '+u.tahun));h.append(nm,el('span','t '+(done(u)?'ok':'wr'),done(u)?'Selesai':'Belum selesai'));
+  const dt=el('div','dots');[['OLX',u.stOlx,'Sudah Naik'],['Mobil123',u.stM123,'Sudah Naik'],['Foto',u.stFoto,'Sudah Upload'],['YouTube',u.stYt,'Sudah Upload']].forEach(([n,s,y])=>{const x=el('span','d '+(s===y?'ok':s?'wr':''),(s===y?'✓ ':s?'… ':'– ')+n);x.title=n+': '+(s||'belum');dt.append(x)});
+  warns(u).forEach(w=>g.append(el('span','t er','⚠ '+w)));if(late(u))g.append(el('span','t er','Lewat deadline'));
+  const inf=[u.nopol,u.warna,u.km&&'KM '+u.km,u.cash&&'Rp'+u.cash+' jt'].filter(Boolean).join(' · ');const pj=paj(u),sub=[pj&&'Pajak '+pj.toLocaleDateString('id-ID',{month:'short',year:'numeric'})+(expired(u)?' (MATI)':''),u.tglMasuk&&'Masuk '+new Date(u.tglMasuk+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}),u.posisi].filter(Boolean).join(' · ');c.append(h,el('div','kd',u.jual==='Laku'?'LAKU':u.grp==='ungu'?'DOKUMEN BELUM LENGKAP':'READY STOCK'));if(inf)c.append(el('div','m',inf));if(sub)c.append(el('div','m',sub));c.append(dt);if(g.childNodes.length)c.append(g);const m=[u.picSales&&'Sales '+u.picSales,u.picFoto&&'Foto '+u.picFoto,u.picYt&&'YT '+u.picYt,u.deadline&&'DL '+u.deadline,u.kendala&&'Kendala: '+u.kendala].filter(Boolean).join(' · ');
+  if(m)c.append(el('div','m',m));c.onclick=()=>open_(u);return c};
+ const groups={};(home?[]:show).forEach(u=>(groups[modelOf(u)]=groups[modelOf(u)]||[]).push(u));
+ $('list').replaceChildren(...Object.entries(groups).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).flatMap(([m,l])=>[el('h2','md',m+' · '+l.length),...l.map(card)]));
+ const n=base.filter(done).length,r=base.length?n/base.length:0;$('pct').textContent=n+' / '+base.length+' selesai';$('fill').style.width=r*100+'%';$('car').style.left='calc('+r*100+'% - '+r*52+'px)';
+ $('msg').textContent=show.length||(home&&base.length)?'':(base.length?(grp==='iklan'?'Belum ada unit yang lagi diiklanin.':'Gak ada unit yang cocok.'):(allU?'Gak ada unit yang belum laku.':'Belum ada unit di '+BLN[mo-1]+' '+yr+'.'));
+}
+function open_(u){cur=u;const f=$('fm');f.replaceChildren(el('b','',u.id?'Edit unit':'Unit baru'));
+ const box=el('div');box.id='adf';box.hidden=!ads;
+ F.forEach(([k,l,t])=>{const to=AD.includes(k)?box:f;const lb=el('label','',l);let i;
+  if(Array.isArray(t)){i=el('select');const o=t.includes(u[k]||'')?t:[...t,u[k]];o.forEach(v=>i.add(new Option(k==='grp'?G[v]||v:v||'Belum',v)))}
+  else if(t==='a'||t==='t'){i=el('textarea');i.rows=t==='a'?3:2}else{i=el('input');if(t==='d')i.type='date'}
+  i.name=k;i.value=t==='a'?arr(u[k]).join('\n'):(u[k]||'');if(k==='nama')i.required=true;lb.append(i);to.append(lb);
+  const links=t==='a'?arr(u[k]):/Link$/.test(k)&&u[k]?[u[k]]:[];
+  if(links.length){const d=el('div','lk');links.forEach((h,n)=>{if(!h.startsWith('https://'))return;const a=el('a','','Buka link '+(n+1)+' ↗');a.href=h;a.target='_blank';a.rel='noopener';d.append(a)});to.append(d)}});
+ const ab=el('button','adbtn');ab.type='button';const al=()=>ab.textContent='📢 Iklan '+(box.hidden?'▾':'▴');al();ab.onclick=()=>{box.hidden=!box.hidden;al()};f.append(ab,box);
+ F.forEach(([k])=>{if(!AD.includes(k)&&k!=='jual'&&k!=='cek'){const i=f.querySelector('[name="'+k+'"]');i.disabled=true}});f.insertBefore(el('div','note','Data mobil ikut spreadsheet. Yang bisa diubah di sini: status laku, catatan, dan iklan.'),f.children[1]);
+ const e=el('div');e.id='err';const bt=el('div','bt'),x=el('button','','Batal'),s=el('button','pri','Simpan');x.type='button';x.onclick=()=>$('dl').close();
+ if(false){const d=el('button','del','Hapus');d.type='button';d.onclick=async()=>{if(d.textContent==='Hapus'){d.textContent='Yakin hapus?';return}try{await db.doc('stok/'+u.id).delete();$('dl').close()}catch(z){e.textContent='Gagal hapus. Lu mungkin cuma punya akses lihat.'}};bt.append(d)}
+ bt.append(x,s);f.append(e,bt);$('dl').showModal();f.scrollTop=0}
+$('fm').onsubmit=async ev=>{ev.preventDefault();if(!db)return;const d={};
+ 
+ F.forEach(([k,,t])=>{const v=$('fm').elements[k].value.trim();const n=t==='a'?v.split(/\s+/).filter(Boolean):v;const old=t==='a'?arr(cur[k]):(cur[k]||'');if(!cur.id||JSON.stringify(n)!==JSON.stringify(old))d[k]=n});
+ try{if(cur.id){if(Object.keys(d).length)await db.doc('stok/'+cur.id).update(d)}else{d.no=Math.max(0,...units.map(u=>u.no||0))+1;await db.doc('units/n'+Date.now()).set(d)}$('dl').close()}
+ catch(z){$('err').textContent='Gagal simpan. Cek koneksi atau akses lu.'}};
+$('q').oninput=render;$('fpic').onchange=render;$('brbtn').onclick=()=>{brand='';filter='all';$('q').value='';$('fpic').value='';render()};$('fthn').onchange=()=>{yr=$('fthn').value;allU=false;render()};$('allu').onclick=()=>{allU=true;render()};$('add').onclick=()=>{if(db)open_({grp:'ready',periode:yr+'-'+mo})};
+
+let me='',up=false,ac=null,mute=false;
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+function tone(f,at,d,vol,end){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='sine';o.frequency.setValueAtTime(f,t);if(end)o.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+function sfx(k){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+ if(k==='ok'){tone(1046.5,0,.18,.07);tone(1568,.09,.28,.06)}else if(k==='no'){tone(440,0,.09,.07);tone(370,.11,.12,.07)}else{tone(1750,0,.028,.05,1250)}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='ago'&&!b.classList.contains('yc'))sfx('tick')},true);
+const sndLabel=()=>$('snd').textContent=mute?'🔇 Suara mati':'🔊 Suara nyala';mute=store('mute')==='1';sndLabel();
+$('snd').onclick=()=>{mute=!mute;store('mute',mute?'1':'0');sndLabel();sfx('tick')};
+document.querySelectorAll('.scr img.l').forEach(i=>i.src=document.querySelector('header .lg').src);$('auth').querySelector('.g').src=document.querySelector('header .ph').src;
+const show_=s=>{['auth','years','app'].forEach(i=>$(i).hidden=i!==s);scrollTo(0,0)};
+function years(){$('yl').replaceChildren(...['2026','2027'].map(y=>{const b=el('button','yc'),n=units.filter(u=>u.jual!=='Laku'&&(u.periode||'').slice(0,4)<=y).length;b.type='button';const s=el('span','',n+' unit');s.append(el('br'),document.createTextNode('Tap buat buka →'));b.append(el('b','',y),s);b.onclick=()=>{sfx('ok');yr=y;mo=y==='2026'?'12':'01';allU=true;grp='all';brand='';filter='all';render();show_('app')};return b}))}
+const today=()=>new Date().toLocaleDateString('en-CA');
+function remind(){if(!me||!$('rm').hidden||new Date().getHours()<9||store('rg_rm')===today()+me)return;$('rmt').textContent='🔔 Hai '+me+', sudahkah kamu update checklist Roomah Gema?';$('rm').hidden=false;sfx('ok')}
+$('rmok').onclick=()=>{store('rg_rm',today()+me);$('rm').hidden=true};
+setInterval(remind,60000);
+function enter(n){me=n;$('hi').textContent='Halo '+n+', pilih tahun';years();show_('years');remind()}
+$('gy').onclick=()=>{years();show_('years')};
+$('out').onclick=()=>fa.signOut();
+const OWNER='fajrinalfarel@gmail.com';
+let email='',unTeam=null;
+$('glog').onclick=()=>{$('aerr').textContent='';
+ if(/Instagram|FBAN|FBAV|Line\/|WhatsApp/i.test(navigator.userAgent)){$('aerr').textContent='Buka link ini di Chrome atau Safari, jangan dari dalam chat/IG.';return}
+ fa.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>{$('aerr').textContent='Login batal atau diblokir browser. Coba lagi.';sfx('no')})};
+function team(){unTeam=fs.collection('rg_allow').onSnapshot(s=>{$('tl').replaceChildren(...s.docs.map(d=>{const r=el('div','tm'),b=el('button','del','Hapus');b.type='button';
+  b.onclick=()=>{if(b.textContent==='Hapus'){b.textContent='Yakin?';return}d.ref.delete()};r.append(el('span','',d.data().name+' · '+d.id),b);return r}))})}
+$('tf').onsubmit=async e=>{e.preventDefault();const m=$('tem').value.trim().toLowerCase();await fs.doc('rg_allow/'+m).set({name:$('tnm').value.trim()});$('tf').reset()};
+const msgOk=()=>firebase.messaging.isSupported()&&'Notification' in window;
+async function regToken(){const sw=await navigator.serviceWorker.register('firebase-messaging-sw.js');await navigator.serviceWorker.ready;
+ const t=await app.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:sw});if(!t)throw 0;
+ await fs.doc('rg_tokens/'+t).set({email,name:me,t:Date.now()});store('rg_tok',t)}
+$('ntf').onclick=async()=>{const say=m=>$('nmsg').textContent=m;
+ if(!msgOk())return say('iPhone: tap Share → Tambah ke Layar Utama, buka dari ikonnya, baru nyalakan notifikasi.');
+ try{if(await Notification.requestPermission()!=='granted')return say('Notifikasi diblokir. Izinkan lewat pengaturan HP.');await regToken();say('Notifikasi aktif. Jam 9 pagi HP lu bakal bunyi.');$('ntf').textContent='🔔 Notifikasi aktif'}catch(e){say('Gagal nyalain notifikasi. Coba lagi.')}};
+fa.onAuthStateChanged(async u=>{
+ if(unTeam){unTeam();unTeam=null}
+ if(!u){me='';$('team').hidden=true;$('rm').hidden=true;show_('auth');return}
+ email=u.email.toLowerCase();let name=u.displayName||email.split('@')[0];
+ try{if(email!==OWNER){const s=await fs.doc('rg_allow/'+email).get();if(!s.exists)throw 0;name=s.data().name}}
+ catch(e){$('aerr').textContent=email+' belum didaftarkan owner.';await fa.signOut();return}
+ $('team').hidden=email!==OWNER;if(email===OWNER)team();
+ enter(name);listen();
+ if(msgOk()&&Notification.permission==='granted')regToken().then(()=>$('ntf').textContent='🔔 Notifikasi aktif').catch(()=>{});
+});
+const listen=async()=>{const t=setTimeout(()=>{$('msg').textContent='Data belum kebaca. Cek koneksi lalu buka lagi.'},10000);
+ db=window.claude?await window.claude.use('db'):null;if(!db){clearTimeout(t);$('msg').textContent='Database gak tersedia di tampilan ini.';return}
+ db.collection('stok').onSnapshot(s=>{clearTimeout(t);units=s.docs.map(d=>({...d.data(),id:d.id})).filter(u=>u.grp==='ready'||u.grp==='ungu').sort((a,b)=>a.no-b.no);render();if(!$('years').hidden)years()},()=>{clearTimeout(t);$('msg').textContent='Gagal ambil data.'})};
+</script></body></html>

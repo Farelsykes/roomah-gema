@@ -134,7 +134,7 @@ function open_(u){cur=u;const f=$('fm');f.replaceChildren(el('b','',u.id?'Edit u
   const links=t==='a'?arr(u[k]):/Link$/.test(k)&&u[k]?[u[k]]:[];
   if(links.length){const d=el('div','lk');links.forEach((h,n)=>{if(!h.startsWith('https://'))return;const a=el('a','','Buka link '+(n+1)+' ↗');a.href=h;a.target='_blank';a.rel='noopener';d.append(a)});to.append(d)}});
  const ab=el('button','adbtn');ab.type='button';const al=()=>ab.textContent='📢 Iklan '+(box.hidden?'▾':'▴');al();ab.onclick=()=>{box.hidden=!box.hidden;al()};f.append(ab,box);
- F.forEach(([k])=>{if(!AD.includes(k)&&k!=='jual'&&k!=='cek'){const i=f.querySelector('[name="'+k+'"]');i.disabled=true}});f.insertBefore(el('div','note','Data mobil ikut spreadsheet. Yang bisa diubah di sini: status laku, catatan, dan iklan.'),f.children[1]);
+ f.insertBefore(el('div','note','Semua data bisa diedit. Editan di sini gak ikut ke spreadsheet.'),f.children[1]);
  const e=el('div');e.id='err';const bt=el('div','bt'),x=el('button','','Batal'),s=el('button','pri','Simpan');x.type='button';x.onclick=()=>$('dl').close();
  if(false){const d=el('button','del','Hapus');d.type='button';d.onclick=async()=>{if(d.textContent==='Hapus'){d.textContent='Yakin hapus?';return}try{await db.doc('stok/'+u.id).delete();$('dl').close()}catch(z){e.textContent='Gagal hapus. Lu mungkin cuma punya akses lihat.'}};bt.append(d)}
  bt.append(x,s);f.append(e,bt);$('dl').showModal();f.scrollTop=0}
